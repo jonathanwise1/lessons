@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 3: Evolution & Human Behavior - Interactive Lesson</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #8B5CF6 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .slide {
+            background: rgba(30,41,59,0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .slide.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            color: #8B5CF6;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        
+        h2 {
+            color: #8B5CF6;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 2px solid #8B5CF6;
+            padding-bottom: 10px;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background: rgba(0,0,0,0.7);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .nav-button {
+            background: rgba(71,85,105,0.9);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+        
+        .nav-button:hover {
+            background: #764ba2;
+            transform: translateY(-1px);
+        }
+        
+        .nav-button:disabled {
+            background: rgba(71,85,105,0.5);
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .progress-bar {
+            flex-grow: 1;
+            margin: 0 20px;
+            background: rgba(255,255,255,0.2);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #8B5CF6;
+            transition: width 0.3s ease;
+        }
+
+        /* Score tracker */
+        .score-bar {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 15px;
+            background: rgba(0,0,0,0.5);
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        .score-bar span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .score-correct { color: #10b981; }
+        .score-incorrect { color: #ef4444; }
+        .score-total { color: #8B5CF6; font-weight: bold; }
+        
+        .slide-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .indicator {
+            padding: 10px 16px;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.8);
+            border: 2px solid transparent;
+        }
+        
+        .indicator:hover {
+            background: rgba(255,255,255,0.3);
+            color: white;
+        }
+        
+        .indicator.active {
+            background: #8B5CF6;
+            color: white;
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+        }
+
+        .indicator.completed {
+            background: rgba(16, 185, 129, 0.3);
+            border-color: #10b981;
+        }
+
+        .indicator.completed.active {
+            background: #10b981;
+        }
+        
+        .global-toggle {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .toggle-button {
+            background: #764ba2;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        
+        .toggle-button:hover {
+            background: #8B5CF6;
+            transform: translateY(-1px);
+        }
+        
+        .exercise {
+            background: rgba(0,0,0,0.4);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .question {
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(71,85,105,0.9);
+            border-radius: 8px;
+            transition: border-left 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .question.answered-correct {
+            border-left: 3px solid #10b981;
+        }
+
+        .question.answered-incorrect {
+            border-left: 3px solid #ef4444;
+        }
+        
+        .question h3 {
+            color: #8B5CF6;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .options label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+        }
+        
+        .options label:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .options label.selected-correct {
+            background: rgba(16, 185, 129, 0.3);
+            border-radius: 5px;
+        }
+
+        .options label.selected-incorrect {
+            background: rgba(239, 68, 68, 0.3);
+            border-radius: 5px;
+        }
+
+        .options label.correct-answer {
+            background: rgba(16, 185, 129, 0.15);
+            border-left: 3px solid #10b981;
+        }
+        
+        .options input {
+            margin-right: 10px;
+        }
+        
+        .fill-blank {
+            background: #ffffff;
+            color: #000000;
+            border: 2px solid #ccc;
+            padding: 8px;
+            font-size: 16px;
+            border-radius: 4px;
+            margin: 0 5px;
+            width: auto;
+            min-width: 100px;
+            transition: border-color 0.3s;
+        }
+        
+        .fill-blank::placeholder {
+            color: #666;
+        }
+
+        .fill-blank:focus {
+            outline: none;
+            border-color: #8B5CF6;
+        }
+
+        .fill-blank.correct {
+            background-color: #10b981 !important;
+            color: white !important;
+            border-color: #10b981 !important;
+        }
+
+        .fill-blank.incorrect {
+            background-color: #ef4444 !important;
+            color: white !important;
+            border-color: #ef4444 !important;
+        }
+        
+        .word-bank {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        .word-bank h4 {
+            color: #8B5CF6;
+            margin-bottom: 10px;
+        }
+
+        .word-bank-words {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .word-chip {
+            background: rgba(139, 92, 246, 0.3);
+            border: 1px solid #8B5CF6;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+
+        .word-chip:hover {
+            background: rgba(139, 92, 246, 0.5);
+            transform: translateY(-1px);
+        }
+
+        .word-chip.used {
+            opacity: 0.4;
+            text-decoration: line-through;
+            cursor: default;
+        }
+        
+        .check-button {
+            background: rgba(71,85,105,0.9);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px 0 0;
+            transition: all 0.2s;
+        }
+        
+        .check-button:hover {
+            background: #8B5CF6;
+            transform: translateY(-1px);
+        }
+
+        .check-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-weight: bold;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .feedback.correct {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+        
+        .feedback.incorrect {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+        
+        .feedback.warning {
+            background: rgba(245, 158, 11, 0.2);
+            color: #f59e0b;
+        }
+        
+        .answer {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 5px;
+            border-left: 3px solid #8B5CF6;
+        }
+        
+        .cultural-context {
+            background: rgba(139, 92, 246, 0.15);
+            border-left: 3px solid #8B5CF6;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .cultural-context h4 {
+            color: #8B5CF6;
+            margin-bottom: 10px;
+        }
+        
+        .summary-section {
+            background: rgba(0,0,0,0.4);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .checklist {
+            list-style: none;
+        }
+        
+        .checklist li {
+            margin: 10px 0;
+            padding: 8px;
+            background: rgba(71,85,105,0.9);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .checklist li:hover {
+            background: rgba(71,85,105,1);
+        }
+        
+        .checklist input {
+            margin-right: 10px;
+        }
+
+        /* Final score card */
+        .final-score {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .final-score .score-number {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .final-score .score-label {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .final-score .score-message {
+            margin-top: 15px;
+            font-size: 1.1em;
+            padding: 10px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 8px;
+        }
+
+        .retry-button {
+            background: white;
+            color: #764ba2;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.2s;
+        }
+
+        .retry-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Timer */
+        .timer {
+            text-align: center;
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 10px;
+        }
+
+        .timer span {
+            font-weight: bold;
+            color: rgba(255,255,255,0.8);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .slide {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .progress-bar {
+                margin: 10px 0;
+                order: -1;
+                width: 100%;
+            }
+
+            .score-bar {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="timer" id="timer">⏱ Time: <span id="timerDisplay">00:00</span></div>
+
+        <div class="score-bar">
+            <span class="score-correct">✅ Correct: <strong id="correctCount">0</strong></span>
+            <span class="score-incorrect">❌ Incorrect: <strong id="incorrectCount">0</strong></span>
+            <span class="score-total">📊 Score: <strong id="scorePercent">0%</strong></span>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-button" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+            <button class="nav-button" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+        </div>
+
+        <div class="slide-indicators" id="indicators"></div>
+
+        <!-- Slide 1: Introduction -->
+        <div class="slide active">
+            <h1>Chapter 3: Evolution & Human Behavior</h1>
+            <h2>How Evolution Shapes Who We Are</h2>
+            
+            <div class="global-toggle">
+                <button class="toggle-button" onclick="toggleAllAnswers()" id="globalToggle">🔓 Show All Answers</button>
+            </div>
+            
+            <div class="cultural-context">
+                <h4>🎯 Learning Objectives</h4>
+                <ul>
+                    <li>Understand how evolution influences human behavior and relationships</li>
+                    <li>Compare human family patterns to other animal species</li>
+                    <li>Examine the science behind how people choose partners</li>
+                    <li>Explore the relationship between biology and culture</li>
+                    <li>Think critically about scientific explanations for behavior</li>
+                </ul>
+            </div>
+
+            <div class="summary-section">
+                <h3>Chapter Overview</h3>
+                <p>This chapter explores how evolution has shaped human behavior, particularly in families and relationships. We'll examine why humans are unique among mammals in how we form families, raise children, and build societies. The content focuses on scientific studies of animal behavior, evolutionary biology, and what makes humans special.</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Vocabulary - Multiple Choice -->
+        <div class="slide">
+            <h2>📚 Vocabulary: Multiple Choice</h2>
+            
+            <div class="exercise">
+                <div class="question" id="mc1">
+                    <h3>1. What does "monogamous" mean?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="0"> Having one long-term partner</label>
+                        <label><input type="radio" name="q1" value="1"> Living in large family groups</label>
+                        <label><input type="radio" name="q1" value="2"> Migrating between different locations</label>
+                        <label><input type="radio" name="q1" value="3"> Raising children together in communities</label>
+                    </div>
+                    <button class="check-button" onclick="checkMC(this, 'q1', 0)">Check Answer</button>
+                    <div class="answer">
+                        <strong>Correct!</strong> Monogamous means having one long-term partner, like swans or gibbons who mate for life.
+                    </div>
+                </div>
+
+                <div class="question" id="mc2">
+                    <h3>2. What is a "primate"?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="0"> Any large mammal</label>
+                        <label><input type="radio" name="q2" value="1"> Animals that live in trees</label>
+                        <label><input type="radio" name="q2" value="2"> Animals that use tools</label>
+                        <label><input type="radio" name="q2" value="3"> The animal group including apes, monkeys, and humans</label>
+                    </div>
+                    <button class="check-button" onclick="checkMC(this, 'q2', 3)">Check Answer</button>
+                    <div class="answer">
+                        <strong>Correct!</strong> Primates include humans, apes (like gorillas and chimpanzees), and monkeys — our closest animal relatives.
+                    </div>
+                </div>
+
+                <div class="question" id="mc3">
+                    <h3>3. In evolutionary biology, what does "sexual selection" refer to?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="0"> The process of choosing which species to study</label>
+                        <label><input type="radio" name="q3" value="1"> Traits that help animals attract mates</label>
+                        <label><input type="radio" name="q3" value="2"> The development of male and female differences</label>
+                        <label><input type="radio" name="q3" value="3"> The timing of breeding seasons</label>
+                    </div>
+                    <button class="check-button" onclick="checkMC(this, 'q3', 1)">Check Answer</button>
+                    <div class="answer">
+                        <strong>Correct!</strong> Sexual selection explains how certain traits evolve because they help animals attract mates — like a peacock's colorful tail or a lion's mane.
+                    </div>
+                </div>
+
+                <div class="question" id="mc4">
+                    <h3>4. What does "evolutionary framework" mean?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="0"> A timeline of when species evolved</label>
+                        <label><input type="radio" name="q4" value="1"> The bones that support an animal's body</label>
+                        <label><input type="radio" name="q4" value="2"> A way of understanding behavior through evolution</label>
+                        <label><input type="radio" name="q4" value="3"> The process of natural selection</label>
+                    </div>
+                    <button class="check-button" onclick="checkMC(this, 'q4', 2)">Check Answer</button>
+                    <div class="answer">
+                        <strong>Correct!</strong> An evolutionary framework is a scientific approach that uses evolutionary principles to understand and explain behavior patterns.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Fill in the Blanks -->
+        <div class="slide">
+            <h2>📝 Vocabulary: Fill in the Blanks</h2>
+            
+            <div class="word-bank">
+                <h4>Word Bank: <em>(click a word to copy it)</em></h4>
+                <div class="word-bank-words">
+                    <span class="word-chip" onclick="copyWord(this)">hunter-gatherer</span>
+                    <span class="word-chip" onclick="copyWord(this)">primate</span>
+                    <span class="word-chip" onclick="copyWord(this)">evolutionary</span>
+                    <span class="word-chip" onclick="copyWord(this)">species</span>
+                    <span class="word-chip" onclick="copyWord(this)">parental care</span>
+                </div>
+            </div>
+            
+            <div class="exercise">
+                <div class="question" id="fb1">
+                    <h3>Complete these sentences using words from the word bank:</h3>
+                    
+                    <p>1. Humans belong to the <input type="text" class="fill-blank" id="blank1" placeholder="type here..." title="animal group"> family, along with chimpanzees and gorillas.</p>
+                    <button class="check-button" onclick="checkFB(this, 'blank1', ['primate'])">Check</button>
+                    <div class="answer">
+                        <strong>Answer: primate</strong> — Primates are our closest animal relatives.
+                    </div>
+                </div>
+
+                <div class="question" id="fb2">
+                    <p>2. Before agriculture, humans lived in <input type="text" class="fill-blank" id="blank2" placeholder="type here..." title="food-gathering societies"> societies where they found food in nature.</p>
+                    <button class="check-button" onclick="checkFB(this, 'blank2', ['hunter-gatherer', 'hunter gatherer'])">Check</button>
+                    <div class="answer">
+                        <strong>Answer: hunter-gatherer</strong> — For most of human history, people hunted animals and gathered plants rather than farming.
+                    </div>
+                </div>
+
+                <div class="question" id="fb3">
+                    <p>3. Different animal <input type="text" class="fill-blank" id="blank3" placeholder="type here..." title="types of animals"> have different ways of raising their young.</p>
+                    <button class="check-button" onclick="checkFB(this, 'blank3', ['species'])">Check</button>
+                    <div class="answer">
+                        <strong>Answer: species</strong> — A species is a group of similar organisms that can reproduce together.
+                    </div>
+                </div>
+
+                <div class="question" id="fb4">
+                    <p>4. The <input type="text" class="fill-blank" id="blank4" placeholder="type here..." title="related to evolution"> approach helps scientists understand patterns in animal behavior.</p>
+                    <button class="check-button" onclick="checkFB(this, 'blank4', ['evolutionary'])">Check</button>
+                    <div class="answer">
+                        <strong>Answer: evolutionary</strong> — Evolutionary science studies how traits and behaviors develop over time.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Reading Comprehension -->
+        <div class="slide">
+            <h2>📖 Reading Comprehension</h2>
+            
+            <div class="exercise">
+                <div class="question" id="rc1">
+                    <h3>1. According to the text, why did scientists only recently begin studying human relationships seriously?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="0"> They didn't have the right technology</label>
+                        <label><input type="radio" name="q5" value="1"> It was difficult to study objectively and scientifically</label>
+                        <label><input type="radio" name="q5" value="2"> People refused to participate in studies</label>
+                        <label><input type="radio" name="q5" value="3"> The topic wasn't considered important</label>
+                    </div>
+                    <button class="check-button" onclick="checkMC(this, 'q5', 1)">Check Answer</button>
+                    <div class="answer">
+                        <strong>Correct!</strong> The text states that "it can be difficult to view the subject with a scientific attitude" — meaning personal feelings made it hard to study objectively.
+                    </div>
+                </div>
+
+                <div class="question" id="rc2">
+                    <h3>2. How much do adult men weigh compared to women on average?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q6" value="0"> 15 percent more</label>
+                        <label><input type="radio" name="q6" value="1"> 25 percent more</label>
+                        <label><input type="radio" name="q6" value="2"> 20 percent more</label>
+                        <label><input type="radio" name="q6" value="3"> 30 percent more</label>
+                    </div>
+                    <button class="check-button" onclick="checkMC(this, 'q6', 2)">Check Answer</button>
+                    <div class="answer">
+                        <strong>Correct!</strong> The text states: "men weigh about 20 percent more than women and are about 8 percent taller."
+                    </div>
+                </div>
+
+                <div class="question" id="rc3">
+                    <h3>3. What makes human children unique compared to other animals?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q7" value="0"> They need many years to learn survival skills</label>
+                        <label><input type="radio" name="q7" value="1"> They are born knowing how to find food</label>
+                        <label><input type="radio" name="q7" value="2"> They don't need help from parents</label>
+                        <label><input type="radio" name="q7" value="3"> They mature faster than other primates</label>
+                    </div>
+                    <button class="check-button" onclick="checkMC(this, 'q7', 0)">Check Answer</button>
+                    <div class="answer">
+                        <strong>Correct!</strong> The text explains that "human children took years to acquire the information and experience they needed" — much longer than most animals.
+                    </div>
+                </div>
+
+                <div class="question" id="rc4">
+                    <h3>4. According to the text, why do spouses often look similar to each other?</h3>
+                    <div class="options">
+                        <label><input type="radio" name="q8" value="0"> They copy each other's appearance</label>
+                        <label><input type="radio" name="q8" value="1"> People are attracted to features similar to family members</label>
+                        <label><input type="radio" name="q8" value="2"> They grew up in the same environment</label>
+                        <label><input type="radio" name="q8" value="3"> It's purely coincidental</label>
+                    </div>
+                    <button class="check-button" onclick="checkMC(this, 'q8', 1)">Check Answer</button>
+                    <div class="answer">
+                        <strong>Correct!</strong> The text explains we develop preferences based on family members we see growing up, so we're attracted to similar features.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Grammar & Sentence Structure -->
+        <div class="slide">
+            <h2>📐 Grammar & Sentence Structure</h2>
+            
+            <div class="exercise">
+                <div class="question" id="gr1">
+                    <p><strong>Example sentence from the text:</strong><br>
+                    "Most people regard their relationships with loved ones—family relationships and romantic relationships—as deeply meaningful, personal, and private."</p>
+                    
+                    <h4>1. What grammatical technique is used with the dashes (—)?</h4>
+                    <div class="options">
+                        <label><input type="radio" name="q9" value="0"> Creating a question</label>
+                        <label><input type="radio" name="q9" value="1"> Adding extra explanatory information</label>
+                        <label><input type="radio" name="q9" value="2"> Showing a time sequence</label>
+                        <label><input type="radio" name="q9" value="3"> Comparing two things</label>
+                    </div>
+                    <button class="check-button" onclick="checkMC(this, 'q9', 1)">Check Answer</button>
+                    <div class="answer">
+                        <strong>Correct!</strong> The dashes create an <em>appositive phrase</em> that provides additional explanation about "relationships with loved ones."
+                    </div>
+                </div>
+
+                <div class="question" id="gr2">
+                    <h3>2. Simplify this complex sentence:</h3>
+                    <p><strong>Complex:</strong> "While the evolutionary viewpoint is valuable for understanding how human social practices originated, it is not the only way to understand how we behave today."</p>
+                    
+                    <p><strong>Your simplified version:</strong></p>
+                    <textarea style="width: 100%; height: 60px; background: rgba(255,255,255,0.1); color: white; border: 2px solid rgba(139,92,246,0.5); border-radius: 5px; padding: 10px; font-size: 15px; resize: vertical;" placeholder="Write a simpler version..."></textarea>
+                    <button class="check-button" onclick="checkOpen(this)">Show Sample Answer</button>
+                    <div class="answer">
+                        <strong>Sample answer:</strong> "Evolution helps us understand human behavior. However, it is not the only explanation." (Breaking complex sentences into simple ones improves clarity.)
+                    </div>
+                </div>
+
+                <div class="question" id="gr3">
+                    <h3>3. Identify the cause-and-effect relationship:</h3>
+                    <p>"Human children took years to acquire the information and experience they needed to be efficient hunter-gatherers, just as today they take years to learn how to be farmers or computer programmers."</p>
+                    
+                    <div class="options">
+                        <label><input type="radio" name="q10" value="0"> Learning takes time because skills are complex</label>
+                        <label><input type="radio" name="q10" value="1"> Children are naturally slow learners</label>
+                        <label><input type="radio" name="q10" value="2"> Modern jobs are harder than ancient ones</label>
+                        <label><input type="radio" name="q10" value="3"> Schools make learning take longer</label>
+                    </div>
+                    <button class="check-button" onclick="checkMC(this, 'q10', 0)">Check Answer</button>
+                    <div class="answer">
+                        <strong>Correct!</strong> Complex skills (cause) require extended learning time (effect) — true for both ancient and modern societies.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Discussion -->
+        <div class="slide">
+            <h2>💭 Discussion & Critical Thinking</h2>
+            
+            <div class="cultural-context">
+                <h4>🌏 Cultural Connection</h4>
+                <p>These discussion topics connect evolutionary biology to modern life and how culture shapes our choices. There are no right or wrong answers — think critically and share your perspective!</p>
+            </div>
+            
+            <div class="exercise">
+                <h3>Critical Thinking Questions</h3>
+                
+                <div class="question">
+                    <h4>1. Culture vs. Biology</h4>
+                    <p>The text mentions that humans can "choose ethical goals" beyond evolutionary drives. How do you see this in your own culture? Think about how education is valued, or how families are choosing to have fewer children despite evolution favoring large families.</p>
+                    <textarea style="width: 100%; height: 80px; background: rgba(255,255,255,0.1); color: white; border: 2px solid rgba(139,92,246,0.5); border-radius: 5px; padding: 10px; font-size: 15px; resize: vertical;" placeholder="Share your thoughts..."></textarea>
+                </div>
+
+                <div class="question">
+                    <h4>2. Technology and Modern Life</h4>
+                    <p>The chapter discusses how people traditionally met others in their local community. How might social media and online communication be changing how young people form friendships and relationships today?</p>
+                    <textarea style="width: 100%; height: 80px; background: rgba(255,255,255,0.1); color: white; border: 2px solid rgba(139,92,246,0.5); border-radius: 5px; padding: 10px; font-size: 15px; resize: vertical;" placeholder="Share your thoughts..."></textarea>
+                </div>
+
+                <div class="question">
+                    <h4>3. Extended Learning</h4>
+                    <p>The text describes how human children require years of care and education, unlike other animals. How does this relate to the emphasis many cultures place on education and parents supporting their children through university and beyond?</p>
+                    <textarea style="width: 100%; height: 80px; background: rgba(255,255,255,0.1); color: white; border: 2px solid rgba(139,92,246,0.5); border-radius: 5px; padding: 10px; font-size: 15px; resize: vertical;" placeholder="Share your thoughts..."></textarea>
+                </div>
+
+                <div class="question">
+                    <h4>4. Individual Choice</h4>
+                    <p>The text notes that "there are always many exceptions to every rule, and many people behave very differently than science might predict." Why is it important to understand general patterns while still respecting individual differences and choices?</p>
+                    <textarea style="width: 100%; height: 80px; background: rgba(255,255,255,0.1); color: white; border: 2px solid rgba(139,92,246,0.5); border-radius: 5px; padding: 10px; font-size: 15px; resize: vertical;" placeholder="Share your thoughts..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Summary -->
+        <div class="slide">
+            <h2>🎯 Summary & Review</h2>
+            
+            <div id="finalScoreCard" class="final-score">
+                <div class="score-label">Your Final Score</div>
+                <div class="score-number" id="finalScore">0/0</div>
+                <div class="score-label">⏱ Time: <span id="finalTime">00:00</span></div>
+                <div class="score-message" id="finalMessage">Complete the exercises to see your score!</div>
+                <button class="retry-button" onclick="resetAll()">🔄 Try Again</button>
+            </div>
+
+            <div class="summary-section">
+                <h3>📋 Key Concepts Review</h3>
+                <ul class="checklist">
+                    <li><input type="checkbox"> Humans are unique among mammals in family structure and child-rearing</li>
+                    <li><input type="checkbox"> People tend to be attracted to partners who look somewhat like family members</li>
+                    <li><input type="checkbox"> Human children require many years of learning and parental care</li>
+                    <li><input type="checkbox"> Evolutionary biology helps explain behavior patterns across cultures</li>
+                    <li><input type="checkbox"> Understanding behavior scientifically doesn't mean accepting all behaviors</li>
+                    <li><input type="checkbox"> Human culture can override biological tendencies through choice</li>
+                    <li><input type="checkbox"> Individual people vary greatly despite general patterns</li>
+                </ul>
+            </div>
+
+            <div class="cultural-context">
+                <h4>🎓 What You've Accomplished</h4>
+                <ul>
+                    <li>✅ Learned key vocabulary in evolutionary biology</li>
+                    <li>✅ Analyzed scientific arguments and evidence</li>
+                    <li>✅ Connected biological concepts to cultural contexts</li>
+                    <li>✅ Practiced critical thinking about science and society</li>
+                    <li>✅ Improved academic English reading skills</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===================== STATE =====================
+        let currentSlide = 0;
+        const totalSlides = document.querySelectorAll('.slide').length;
+        let answersVisible = false;
+        let correctCount = 0;
+        let incorrectCount = 0;
+        let totalAnswered = 0;
+        let totalQuestions = 12; // 4 MC vocab + 4 fill + 4 MC reading + 2 MC grammar = ~14 scoreable, but let's count actual
+        let startTime = Date.now();
+        let timerInterval = null;
+        let answeredQuestions = new Set();
+
+        // ===================== INIT =====================
+        document.addEventListener('DOMContentLoaded', function() {
+            createIndicators();
+            updateNavigation();
+            updateProgress();
+            startTimer();
+            loadProgress();
+        });
+
+        // ===================== TIMER =====================
+        function startTimer() {
+            timerInterval = setInterval(function() {
+                const elapsed = Math.floor((Date.now() - startTime) / 1000);
+                const mins = String(Math.floor(elapsed / 60)).padStart(2, '0');
+                const secs = String(elapsed % 60).padStart(2, '0');
+                document.getElementById('timerDisplay').textContent = mins + ':' + secs;
+            }, 1000);
+        }
+
+        function getTimeString() {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const mins = String(Math.floor(elapsed / 60)).padStart(2, '0');
+            const secs = String(elapsed % 60).padStart(2, '0');
+            return mins + ':' + secs;
+        }
+
+        // ===================== SCORING =====================
+        function updateScore(isCorrect, questionId) {
+            if (answeredQuestions.has(questionId)) return; // don't double count
+            answeredQuestions.add(questionId);
+            totalAnswered++;
+            
+            if (isCorrect) correctCount++;
+            else incorrectCount++;
+
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('incorrectCount').textContent = incorrectCount;
+            
+            const pct = totalAnswered > 0 ? Math.round((correctCount / totalAnswered) * 100) : 0;
+            document.getElementById('scorePercent').textContent = pct + '%';
+
+            // Update final score card
+            document.getElementById('finalScore').textContent = correctCount + '/' + totalAnswered;
+            document.getElementById('finalTime').textContent = getTimeString();
+
+            if (pct >= 90) {
+                document.getElementById('finalMessage').textContent = '🌟 Outstanding! You have an excellent grasp of this material!';
+            } else if (pct >= 70) {
+                document.getElementById('finalMessage').textContent = '👏 Great job! You understand the key concepts well.';
+            } else if (pct >= 50) {
+                document.getElementById('finalMessage').textContent = '📚 Good effort! Review the sections you found tricky.';
+            } else {
+                document.getElementById('finalMessage').textContent = '💪 Keep practicing! Try reading the chapter again and retake the quiz.';
+            }
+
+            saveProgress();
+        }
+
+        // ===================== MULTIPLE CHOICE =====================
+        function checkMC(button, questionName, correctAnswer) {
+            const question = button.closest('.question');
+            const selectedOption = document.querySelector('input[name="' + questionName + '"]:checked');
+            
+            if (!selectedOption) {
+                showFeedback(button, 'Please select an answer first!', 'warning');
+                return;
+            }
+
+            const isCorrect = parseInt(selectedOption.value) === correctAnswer;
+            const answer = question.querySelector('.answer');
+            const questionId = question.id || questionName;
+
+            // Highlight correct/incorrect options
+            const labels = question.querySelectorAll('.options label');
+            labels.forEach(function(label) {
+                const input = label.querySelector('input');
+                if (parseInt(input.value) === correctAnswer) {
+                    label.classList.add('correct-answer');
+                }
+                if (input.checked && isCorrect) {
+                    label.classList.add('selected-correct');
+                } else if (input.checked && !isCorrect) {
+                    label.classList.add('selected-incorrect');
+                }
+                input.disabled = true;
+            });
+
+            // Style the question
+            question.classList.add(isCorrect ? 'answered-correct' : 'answered-incorrect');
+
+            if (isCorrect) {
+                showFeedback(button, '✅ Correct!', 'correct');
+            } else {
+                showFeedback(button, '❌ Incorrect. Check the explanation below.', 'incorrect');
+            }
+            
+            answer.style.display = 'block';
+            button.disabled = true;
+            updateScore(isCorrect, questionId);
+        }
+
+        // ===================== FILL IN THE BLANK =====================
+        function checkFB(button, inputId, acceptableAnswers) {
+            const question = button.closest('.question');
+            const input = document.getElementById(inputId);
+            const userAnswer = input.value.trim().toLowerCase().replace(/\s+/g, ' ');
+            const answer = question.querySelector('.answer');
+            const questionId = question.id || inputId;
+            
+            if (!userAnswer) {
+                showFeedback(button, 'Please enter an answer first!', 'warning');
+                return;
+            }
+            
+            // Check against all acceptable answers (case-insensitive, flexible spacing)
+            const isCorrect = acceptableAnswers.some(function(ans) {
+                return userAnswer === ans.toLowerCase().replace(/\s+/g, ' ');
+            });
+            
+            if (isCorrect) {
+                showFeedback(button, '✅ Correct!', 'correct');
+                input.classList.add('correct');
+                question.classList.add('answered-correct');
+            } else {
+                showFeedback(button, '❌ Incorrect. Check the correct answer below.', 'incorrect');
+                input.classList.add('incorrect');
+                question.classList.add('answered-incorrect');
+            }
+            
+            answer.style.display = 'block';
+            button.disabled = true;
+            input.readOnly = true;
+
+            // Mark word as used in word bank if correct
+            if (isCorrect) {
+                var chips = document.querySelectorAll('.word-chip');
+                chips.forEach(function(chip) {
+                    if (acceptableAnswers.some(function(a) { return chip.textContent.toLowerCase() === a.toLowerCase(); })) {
+                        chip.classList.add('used');
+                    }
+                });
+            }
+
+            updateScore(isCorrect, questionId);
+        }
+
+        // ===================== OPEN QUESTIONS =====================
+        function checkOpen(button) {
+            const question = button.closest('.question');
+            const textarea = question.querySelector('textarea');
+            const answer = question.querySelector('.answer');
+
+            if (textarea && textarea.value.trim() === '') {
+                showFeedback(button, 'Try writing your version first, then check!', 'warning');
+                return;
+            }
+
+            showFeedback(button, '📝 Compare your answer with the sample below.', 'correct');
+            answer.style.display = 'block';
+            button.disabled = true;
+        }
+
+        // ===================== WORD BANK =====================
+        function copyWord(chip) {
+            if (chip.classList.contains('used')) return;
+            
+            // Find the currently focused/last clicked fill-blank input
+            var blanks = document.querySelectorAll('.fill-blank:not([readonly])');
+            var target = null;
+            
+            // Find first empty blank
+            blanks.forEach(function(b) {
+                if (!target && b.value === '') target = b;
+            });
+            
+            if (target) {
+                target.value = chip.textContent;
+                target.focus();
+            } else {
+                // Copy to clipboard as fallback
+                navigator.clipboard.writeText(chip.textContent).catch(function(){});
+                chip.style.background = 'rgba(16, 185, 129, 0.4)';
+                setTimeout(function() { chip.style.background = ''; }, 500);
+            }
+        }
+
+        // ===================== NAVIGATION =====================
+        function createIndicators() {
+            const indicatorsContainer = document.getElementById('indicators');
+            const labels = ['Introduction', 'Vocabulary 1', 'Vocabulary 2', 'Reading', 'Grammar', 'Discussion', 'Summary'];
+            
+            for (var i = 0; i < totalSlides; i++) {
+                var indicator = document.createElement('div');
+                indicator.className = 'indicator' + (i === 0 ? ' active' : '');
+                indicator.textContent = labels[i] || ('Slide ' + (i + 1));
+                indicator.setAttribute('data-index', i);
+                indicator.onclick = function() { goToSlide(parseInt(this.getAttribute('data-index'))); };
+                indicatorsContainer.appendChild(indicator);
+            }
+        }
+
+        function changeSlide(direction) {
+            var slides = document.querySelectorAll('.slide');
+            var indicators = document.querySelectorAll('.indicator');
+            
+            slides[currentSlide].classList.remove('active');
+            indicators[currentSlide].classList.remove('active');
+            
+            currentSlide += direction;
+            if (currentSlide >= totalSlides) currentSlide = 0;
+            if (currentSlide < 0) currentSlide = totalSlides - 1;
+            
+            slides[currentSlide].classList.add('active');
+            indicators[currentSlide].classList.add('active');
+            
+            updateNavigation();
+            updateProgress();
+            window.scrollTo(0, 0);
+        }
+
+        function goToSlide(slideIndex) {
+            var slides = document.querySelectorAll('.slide');
+            var indicators = document.querySelectorAll('.indicator');
+            
+            slides[currentSlide].classList.remove('active');
+            indicators[currentSlide].classList.remove('active');
+            
+            currentSlide = slideIndex;
+            
+            slides[currentSlide].classList.add('active');
+            indicators[currentSlide].classList.add('active');
+            
+            updateNavigation();
+            updateProgress();
+            window.scrollTo(0, 0);
+        }
+
+        function updateNavigation() {
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function updateProgress() {
+            var progress = ((currentSlide + 1) / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        // ===================== TOGGLE ALL =====================
+        function toggleAllAnswers() {
+            answersVisible = !answersVisible;
+            var answers = document.querySelectorAll('.answer');
+            var toggleBtn = document.getElementById('globalToggle');
+            
+            answers.forEach(function(answer) {
+                answer.style.display = answersVisible ? 'block' : 'none';
+            });
+            
+            toggleBtn.textContent = answersVisible ? '🔒 Hide All Answers' : '🔓 Show All Answers';
+        }
+
+        // ===================== FEEDBACK =====================
+        function showFeedback(button, message, type) {
+            var existingFeedback = button.parentNode.querySelector('.feedback');
+            if (existingFeedback) existingFeedback.remove();
+            
+            var feedback = document.createElement('div');
+            feedback.className = 'feedback ' + type;
+            feedback.textContent = message;
+            button.parentNode.insertBefore(feedback, button.nextSibling);
+        }
+
+        // ===================== SAVE/LOAD PROGRESS =====================
+        function saveProgress() {
+            try {
+                var state = {
+                    correctCount: correctCount,
+                    incorrectCount: incorrectCount,
+                    totalAnswered: totalAnswered,
+                    answeredQuestions: Array.from(answeredQuestions),
+                    startTime: startTime,
+                    currentSlide: currentSlide
+                };
+                localStorage.setItem('evolution-lesson-progress', JSON.stringify(state));
+            } catch(e) {}
+        }
+
+        function loadProgress() {
+            try {
+                var saved = localStorage.getItem('evolution-lesson-progress');
+                if (saved) {
+                    var state = JSON.parse(saved);
+                    correctCount = state.correctCount || 0;
+                    incorrectCount = state.incorrectCount || 0;
+                    totalAnswered = state.totalAnswered || 0;
+                    answeredQuestions = new Set(state.answeredQuestions || []);
+                    startTime = state.startTime || Date.now();
+
+                    document.getElementById('correctCount').textContent = correctCount;
+                    document.getElementById('incorrectCount').textContent = incorrectCount;
+                    var pct = totalAnswered > 0 ? Math.round((correctCount / totalAnswered) * 100) : 0;
+                    document.getElementById('scorePercent').textContent = pct + '%';
+                    document.getElementById('finalScore').textContent = correctCount + '/' + totalAnswered;
+
+                    if (state.currentSlide) {
+                        goToSlide(state.currentSlide);
+                    }
+                }
+            } catch(e) {}
+        }
+
+        // ===================== RESET =====================
+        function resetAll() {
+            localStorage.removeItem('evolution-lesson-progress');
+            location.reload();
+        }
+
+        // ===================== KEYBOARD NAV =====================
+        document.addEventListener('keydown', function(e) {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+    </script>
+</body>
+</html>

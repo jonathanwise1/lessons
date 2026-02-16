@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jonathan's Interactive Lessons</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #8B5CF6 100%);
+            min-height: 100vh;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            max-width: 700px;
+            width: 90%;
+            background: rgba(30,41,59,0.95);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #8B5CF6;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+        .subtitle {
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        .lesson-list {
+            list-style: none;
+        }
+        .lesson-list li {
+            margin: 12px 0;
+        }
+        .lesson-list a {
+            display: block;
+            padding: 18px 20px;
+            background: rgba(71,85,105,0.9);
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+            font-size: 1.1em;
+            transition: all 0.2s;
+            border-left: 4px solid #8B5CF6;
+        }
+        .lesson-list a:hover {
+            background: rgba(139, 92, 246, 0.4);
+            transform: translateX(5px);
+        }
+        .lesson-list .tag {
+            display: inline-block;
+            background: rgba(139, 92, 246, 0.3);
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75em;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.85em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Interactive Lessons</h1>
+        <p class="subtitle">by Jonathan Wise</p>
+
+        <ul class="lesson-list">
+            <li>
+                <a href="evolution-human-behavior.html">
+                    🧬 Chapter 3: Evolution & Human Behavior
+                    <span class="tag">Intermediate+</span>
+                </a>
+            </li>
+        </ul>
+
+        <footer>More lessons coming soon! 🚀</footer>
+    </div>
+</body>
+</html>
